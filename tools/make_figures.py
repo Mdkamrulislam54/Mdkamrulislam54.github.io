@@ -6,7 +6,7 @@ using the project's own data and outputs:
                             (from Life time value_tiers.csv)
   churn-figure.png          share of clients flagged high risk
                             (from churn_action_list.csv)
-  segmentation-figure.png   PCA projection of a k=4 K-means run
+  segmentation-figure.png   cluster profile heatmap from a k=4 K-means run
                             (from Bank_Churn.csv, same method as the notebook)
 
 Outputs go to tools/source/ and are framed by tools/make_covers.py.
@@ -24,7 +24,6 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.ticker import FuncFormatter
 from sklearn.cluster import KMeans
-from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parent
@@ -35,7 +34,6 @@ INK = "#0b1714"
 MUTED = "#5f7269"
 ACCENT = "#059669"
 GRID = "#e3ebe7"
-TINT = "#d7efe5"
 
 plt.rcParams.update({
     "font.family": "Segoe UI",
