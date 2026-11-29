@@ -25,10 +25,18 @@ portfolio/
 │   └── cv/
 │       └── Md-Kamrul-Islam-CV.pdf
 ├── tools/
-│   ├── make_covers.py          # regenerates the project cover art
-│   └── source/                 # real artifacts used in framed covers
-│       ├── hospitality-insights.webp      (Power BI dashboard)
-│       └── warehouse-architecture.png     (warehouse diagram)
+│   ├── make_covers.py          # composites the covers (poster + framed artifact)
+│   ├── make_figures.py         # charts built from the projects' own data
+│   └── source/                 # artifacts used in the covers
+│       ├── ltv-figure.png               (from Life time value_tiers.csv)
+│       ├── churn-figure.png             (from churn_action_list.csv)
+│       ├── segmentation-figure.png      (k-means on Bank_Churn.csv)
+│       ├── warehouse-architecture.png   (repo diagram, banner cropped)
+│       ├── sarima-compare.png           (repo chart)
+│       ├── cohort-rate.png              (repo Power BI export)
+│       ├── rfm-analysis.png             (repo graphic)
+│       ├── hospitality-insights.webp    (repo dashboard)
+│       └── skmart-erd.png               (repo ERD)
 ├── robots.txt
 ├── sitemap.xml
 └── .nojekyll
@@ -64,11 +72,13 @@ Each project has two pre-rendered covers — one for the light theme and one for
 the dark theme. `main.js` swaps the `src` when the theme changes (the `data-light`
 and `data-dark` attributes on the `<img>`).
 
-The art is generated, not stock. Two cards — AtliQ Hospitality and the Sales
-Data Warehouse — frame a real artifact (the Power BI dashboard and the
-architecture diagram) inside the same poster template; the other seven are drawn
-from scratch. To change a cover, edit the drawing function in
-`tools/make_covers.py` and run:
+Every card frames a real artifact from the project: the Power BI dashboards,
+the warehouse architecture diagram, the ERD, the ARIMA/SARIMA chart, the cohort
+heatmap and the RFM graphic are pulled from the repositories, and the LTV, churn
+and segmentation figures are drawn by `tools/make_figures.py` from the projects'
+own CSVs (`Life time value_tiers.csv`, `churn_action_list.csv`, `Bank_Churn.csv`).
+
+To change a cover, edit `tools/make_covers.py` (or the source artifact) and run:
 
 ```powershell
 python tools/make_covers.py
