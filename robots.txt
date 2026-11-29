@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mdkamrulislam54.github.io/sitemap.xml
