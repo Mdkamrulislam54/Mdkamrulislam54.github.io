@@ -13,6 +13,37 @@ resume.pdf ──► agent/parse_resume.py ──► agent/profile.json
                 site repo → GitHub Pages                    profile repo → github.com/Mdkamrulislam54
 ```
 
+## The admin panel (easiest way)
+
+```powershell
+double-click admin.cmd          # or: python agent\admin.py
+```
+
+Opens **http://127.0.0.1:8787** — a local form for everything in `profile.json`:
+
+| Panel | What it edits |
+|---|---|
+| Identity | name, title, availability, email, phone, GitHub / LinkedIn / portfolio links |
+| Summary, About | hero paragraph and the about paragraphs |
+| Experience | add / remove roles, edit bullets and tags |
+| Education, Certifications | degrees and certificates |
+| Skills, Focus, Projects | site skill groups and the README lists |
+| Resume upload | drop a PDF or DOCX, review the diff, apply |
+
+Two buttons do the work:
+
+- **Save changes** → writes `agent/profile.json`, rebuilds `index.html` + README
+- **Publish to GitHub** → saves, copies into both deploy repos, commits and pushes
+
+**Preview site** opens the built page. **Resume upload** only touches summary,
+experience, education and certifications — your About, skills copy and project
+cards stay exactly as written.
+
+It binds to `127.0.0.1` only and every request carries a per-session token that is
+injected into the page, so nothing else on your network can drive it and no
+GitHub token ever touches a browser. That is also why it can't be hosted on
+GitHub Pages: publishing needs the file tree and your git credentials.
+
 ## The 30-second version
 
 ```powershell

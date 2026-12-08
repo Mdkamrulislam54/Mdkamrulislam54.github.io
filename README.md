@@ -102,8 +102,11 @@ preference until they choose manually; the choice is stored in `localStorage`.
 
 ## Maintenance
 
-Content is generated from `agent/profile.json`. Drop a new resume in `resume/`
-(or run the command below) and the site + profile README rebuild:
+Content is generated from `agent/profile.json`. The easiest way to edit it is the
+local admin panel — double-click **`admin.cmd`** (or `python agent\admin.py`) and
+open http://127.0.0.1:8787.
+
+Or from the command line:
 
 ```powershell
 python agent\sync.py --resume "resume\Your Resume.pdf" --push

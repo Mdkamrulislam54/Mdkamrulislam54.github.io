@@ -53,7 +53,13 @@
         "Develop demand and sales forecasting models with time-series analysis and machine learning to strengthen inventory planning and business strategy.",
         "Implement data validation, reconciliation and quality checks across source systems, keeping downstream analytics reliable."
       ],
-      "tags": ["SQL", "Power BI", "DAX", "Python", "n8n"]
+      "tags": [
+        "SQL",
+        "Power BI",
+        "DAX",
+        "Python",
+        "n8n"
+      ]
     }
   ],
   "education": [
@@ -90,37 +96,85 @@
       "group": "Programming & analysis",
       "icon": "code",
       "note": "Wrangling, exploring and modelling the data before it becomes a report.",
-      "items": ["Python", "pandas", "NumPy", "scikit-learn", "SQL", "EDA", "Statistical analysis"]
+      "items": [
+        "Python",
+        "pandas",
+        "NumPy",
+        "scikit-learn",
+        "SQL",
+        "EDA",
+        "Statistical analysis"
+      ]
     },
     {
       "group": "Business intelligence",
       "icon": "chart",
       "note": "Dashboards and KPI reporting with a metric definition behind every number.",
-      "items": ["Power BI", "DAX", "Data modelling", "KPI reporting", "Metabase", "Excel", "Dashboard development"]
+      "items": [
+        "Power BI",
+        "DAX",
+        "Data modelling",
+        "KPI reporting",
+        "Metabase",
+        "Excel",
+        "Dashboard development"
+      ]
     },
     {
       "group": "Data engineering & ETL",
       "icon": "layers",
       "note": "Layered pipelines: raw data in, governed data out.",
-      "items": ["Data warehousing", "Medallion architecture", "Star schema", "Dimensional modelling", "Stored procedures", "Power Query", "Data validation", "SQL pipelines"]
+      "items": [
+        "Data warehousing",
+        "Medallion architecture",
+        "Star schema",
+        "Dimensional modelling",
+        "Stored procedures",
+        "Power Query",
+        "Data validation",
+        "SQL pipelines"
+      ]
     },
     {
       "group": "Databases & cloud",
       "icon": "database",
       "note": "Storage and query performance, from a local instance to the warehouse.",
-      "items": ["SQL Server (SSMS)", "MySQL", "PostgreSQL", "BigQuery", "Git & GitHub"]
+      "items": [
+        "SQL Server (SSMS)",
+        "MySQL",
+        "PostgreSQL",
+        "BigQuery",
+        "Git & GitHub"
+      ]
     },
     {
       "group": "Business & customer analytics",
       "icon": "pie",
       "note": "The questions the business actually asks about customers and competitors.",
-      "items": ["Market analysis", "Competitive intelligence", "Cohort analysis", "RFM segmentation", "Churn analysis", "CLV / LTV forecasting", "Stakeholder reporting"]
+      "items": [
+        "Market analysis",
+        "Competitive intelligence",
+        "Cohort analysis",
+        "RFM segmentation",
+        "Churn analysis",
+        "CLV / LTV forecasting",
+        "Stakeholder reporting"
+      ]
     },
     {
       "group": "Statistics & machine learning",
       "icon": "sigma",
       "note": "The statistics degree, applied — inference first, then prediction.",
-      "items": ["Hypothesis testing", "A/B testing", "Regression", "Classification", "Gradient boosting", "Random forest", "K-Means", "Time series"]
+      "items": [
+        "Hypothesis testing",
+        "A/B testing",
+        "Regression",
+        "Classification",
+        "Gradient boosting",
+        "Random forest",
+        "K-Means",
+        "Time series"
+      ]
     }
   ],
   "skill_band": "n8n workflow automation, scheduled data refresh, Jupyter notebooks, drawSQL, and requirement gathering with marketing and sales teams.",
@@ -129,49 +183,73 @@
       "name": "Client Lifetime Value Forecasting",
       "url": "https://github.com/Mdkamrulislam54/The-Client-Lifetime-Value-LTV-forecasting-model",
       "description": "gradient-boosting regressor that forecasts each client's future commission and tiers 1,600+ clients Platinum → Bronze by predicted value.",
-      "stack": ["Python", "scikit-learn"]
+      "stack": [
+        "Python",
+        "scikit-learn"
+      ]
     },
     {
       "name": "Client Churn & Dormancy Prediction",
       "url": "https://github.com/Mdkamrulislam54/Client-Churn-Dormancy-Prediction",
       "description": "gradient-boosting classifier that flags clients at risk of dormancy and returns a ranked, risk-banded outreach list.",
-      "stack": ["Python", "scikit-learn"]
+      "stack": [
+        "Python",
+        "scikit-learn"
+      ]
     },
     {
       "name": "Enterprise Sales Data Warehouse",
       "url": "https://github.com/Mdkamrulislam54/sql_data_warehouse_project",
       "description": "end-to-end Medallion warehouse in T-SQL: CRM and ERP sources → Bronze/Silver/Gold → star-schema sales mart, with ETL and data quality checks.",
-      "stack": ["SQL Server", "T-SQL", "ETL"]
+      "stack": [
+        "SQL Server",
+        "T-SQL",
+        "ETL"
+      ]
     },
     {
       "name": "ARIMA & SARIMA Forecast Comparison",
       "url": "https://github.com/Mdkamrulislam54/Mdkamrulislam54-Time-Series-Analysis-using-SARIMA",
       "description": "full Box–Jenkins workflow on twelve years of monthly passenger data, from stationarity tests to model diagnostics.",
-      "stack": ["Python", "statsmodels"]
+      "stack": [
+        "Python",
+        "statsmodels"
+      ]
     },
     {
       "name": "Customer Cohort Analysis",
       "url": "https://github.com/Mdkamrulislam54/Customer-Cohort-Analysis-using-MySQL",
       "description": "retention, churn rate, average spend and lifetime value by first-purchase cohort in MySQL, with Power BI views.",
-      "stack": ["MySQL", "Power BI"]
+      "stack": [
+        "MySQL",
+        "Power BI"
+      ]
     },
     {
       "name": "RFM Customer Segmentation",
       "url": "https://github.com/Mdkamrulislam54/RFM-SEGMENTATION",
       "description": "recency, frequency and monetary scoring in SQL quintiles, mapping each segment to a retention or win-back action.",
-      "stack": ["MySQL"]
+      "stack": [
+        "MySQL"
+      ]
     },
     {
       "name": "AtliQ Hospitality Dashboard",
       "url": "https://github.com/Mdkamrulislam54/Hospitality-Domain-dashboard",
       "description": "two Power BI reports on revenue, occupancy, ADR and RevPAR across cities, room classes and booking platforms.",
-      "stack": ["Power BI", "DAX"]
+      "stack": [
+        "Power BI",
+        "DAX"
+      ]
     },
     {
       "name": "Bank Customer Segmentation",
       "url": "https://github.com/Mdkamrulislam54/Unsupervised-Learning--Bank-Customer-Segmentation-using-KMeans-Clustering",
       "description": "K-means with PCA on banking behaviour, profiling four segments with a recommended product per group.",
-      "stack": ["Python", "scikit-learn"]
+      "stack": [
+        "Python",
+        "scikit-learn"
+      ]
     }
   ]
 }
