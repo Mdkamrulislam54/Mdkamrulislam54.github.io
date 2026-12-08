@@ -47,8 +47,15 @@ JSON in a text editor — or after a `git pull`.
 | Just checking your work | **Preview site** |
 
 **Preview site** opens the built page. **Resume upload** only touches summary,
-experience, education and certifications — your About, skills copy and project
+experience, education and certifications - your About, skills copy and project
 cards stay exactly as written.
+
+It has two modes:
+
+- **Update content from a resume** — parses the CV, shows a diff, waits for *Apply*.
+- **Replace the downloadable PDF only** — swaps `assets/cv/Md-Kamrul-Islam-CV.pdf`
+  and rebuilds, without parsing. Use it for a redesign or when the parser cannot
+  read the new layout.
 
 It binds to `127.0.0.1` only and every request carries a per-session token that is
 injected into the page, so nothing else on your network can drive it and no
