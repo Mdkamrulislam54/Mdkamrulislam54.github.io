@@ -43,8 +43,8 @@
       "team": "Business Intelligence",
       "location": "Tejgaon, Dhaka",
       "start": "2025-01-01",
-      "end": "",
-      "current": true,
+      "end": "2026-12-07",
+      "current": false,
       "note": "Akij Resource is a subsidiary of Akij Group, delivering solutions across building materials, food commodities, packaging and IT communication.",
       "bullets": [
         "Design and maintain 10+ Power BI dashboards with advanced DAX measures tracking market share, pricing and sales KPIs across product categories — the reporting behind weekly leadership business reviews.",
@@ -53,6 +53,26 @@
         "Run competitive and market analysis — competitor pricing, positioning and import trends — to inform pricing and demand decisions.",
         "Develop demand and sales forecasting models with time-series analysis and machine learning to strengthen inventory planning and business strategy.",
         "Implement data validation, reconciliation and quality checks across source systems, keeping downstream analytics reliable."
+      ],
+      "tags": [
+        "SQL",
+        "Power BI",
+        "DAX",
+        "Python",
+        "n8n"
+      ]
+    },
+    {
+      "start": "2026-12-08",
+      "end": "",
+      "title": "Officer, Data Analyst",
+      "company": "Mondol Group",
+      "team": "BI",
+      "location": "Khilkhet",
+      "current": true,
+      "note": "SQL, Power BI, DAX, Python, n8n",
+      "bullets": [
+        "SQL, Power BI, DAX, Python, n8n"
       ],
       "tags": [
         "SQL",
