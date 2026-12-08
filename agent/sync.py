@@ -91,7 +91,9 @@ def push_readme(message: str) -> int:
         print(f"! README repo not found: {repo}")
         return 1
     generated = Path(CONFIG["readme"]["path"])
-    shutil.copyfile(generated, repo / "README.md")
+    target = repo / "README.md"
+    if generated.resolve() != target.resolve():
+        shutil.copyfile(generated, target)
     code = git(repo, "add", "-A")
     if code:
         return code
