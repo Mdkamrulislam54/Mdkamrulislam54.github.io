@@ -81,6 +81,30 @@ def clean_summary(raw: str) -> str:
     return text + "." if text and not text.endswith(".") else text
 
 
+MONTH_NAMES = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
+
+def to_iso(value: str) -> str:
+    """'Jan 2025' / 'January 2025' / '2025' -> '2025-01-01'; ISO passes through."""
+    value = (value or "").strip()
+    if not value:
+        return ""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return value
+    match = re.match(r"([A-Za-z]{3,9})\.?\s+(\d{4})", value)
+    if match:
+        month = MONTH_NAMES.get(match.group(1)[:3].lower())
+        if month:
+            return f"{match.group(2)}-{month:02d}-01"
+    match = re.fullmatch(r"(\d{4})", value)
+    if match:
+        return f"{match.group(1)}-01-01"
+    return value
+
+
 def parse_experience(raw: str) -> list[dict]:
     flat = re.sub(r"\s+", " ", raw)
     role_pattern = re.compile(
@@ -107,15 +131,16 @@ def parse_experience(raw: str) -> list[dict]:
 
         parts = re.split(r"\s*[–-]\s*", dates)
         end = parts[1].strip() if len(parts) > 1 else "Present"
+        is_current = end.lower().startswith("present")
         jobs.append(
             {
                 "title": title,
                 "company": company.strip(" ,"),
                 "team": team.strip(" ,"),
                 "location": location.strip(" ,"),
-                "start": parts[0].strip(),
-                "end": end,
-                "current": end.lower().startswith("present"),
+                "start": to_iso(parts[0].strip()),
+                "end": "" if is_current else to_iso(end),
+                "current": is_current,
                 "note": "",
                 "bullets": [chunk.rstrip(".") + "." for chunk in chunks[1:]],
                 "tags": [],

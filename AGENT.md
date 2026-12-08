@@ -25,7 +25,7 @@ Opens **http://127.0.0.1:8787** — a local form for everything in `profile.json
 |---|---|
 | Identity | name, title, availability, email, phone, GitHub / LinkedIn / portfolio links |
 | Summary, About | hero paragraph and the about paragraphs |
-| Experience | add / remove roles, edit bullets and tags |
+| Experience | add / remove roles, date pickers (dd/mm/yyyy), a "currently working here" tick that locks the end date, bullets and tags |
 | Education, Certifications | degrees and certificates |
 | Skills, Focus, Projects | site skill groups and the README lists |
 | Resume upload | drop a PDF or DOCX, review the diff, apply |
@@ -125,6 +125,7 @@ Action to push there too).
 | `missing markers for AUTO:…` | A `<!-- AUTO:X -->` / `<!-- /AUTO:X -->` pair was deleted from `index.html`. Restore the pair around the section you want generated. |
 | Content looks like the old CV | Run `python agent\build.py` — the JSON changed but the page wasn't rebuilt. |
 | Nothing appears on the live site | GitHub Pages caches for ~1 minute; hard-refresh. |
+| **Preview site** shows 404 or the page looks old | You are on an old panel instance. Check the `started dd/mm/yyyy hh:mm` pill in the header — if it is not from just now, close that window (Ctrl+C) and run `admin.cmd` again. The panel refuses to start when port 8787 is taken and tells you so. |
 
 ## What this deliberately does not do
 

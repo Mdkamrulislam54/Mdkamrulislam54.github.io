@@ -22,6 +22,7 @@ import sys
 import tempfile
 import threading
 import webbrowser
+from datetime import datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -34,6 +35,7 @@ CONFIG = json.loads((AGENT / "config.json").read_text(encoding="utf-8"))
 
 HOST, PORT = "127.0.0.1", 8787
 TOKEN = secrets.token_urlsafe(18)
+STARTED = datetime.now().strftime("%d/%m/%Y %H:%M")
 PENDING: dict = {}
 
 
@@ -158,6 +160,7 @@ PAGE = r"""<!doctype html>
 <header>
   <div class="brand"><span class="mark">KI</span><span>Portfolio admin<small>profile.json → site + README</small></span></div>
   <span class="spacer"></span>
+  <span class="pill" title="when this panel was started">started __STARTED__</span>
   <span class="pill" id="status">ready</span>
   <a class="btn ghost" href="/site/" target="_blank">Preview site</a>
   <button class="btn" id="rebuild">Rebuild</button>
@@ -283,29 +286,36 @@ function viewAbout(panel) {
   panel.append(ta, el("p", { class: "muted" }, "Separate paragraphs with a blank line."));
 }
 
+function dateField(labelText, value, onChange, disabled = false) {
+  const input = el("input", { type: "date" });
+  input.value = value || "";
+  input.disabled = disabled;
+  const hint = el("span", { class: "muted", style: "margin-left:8px" });
+  const paint = () => {
+    hint.textContent = input.value ? input.value.split("-").reverse().join("/") : "dd/mm/yyyy";
+  };
+  input.addEventListener("change", () => { paint(); onChange(input.value); markDirty(); });
+  paint();
+  return { wrapper: el("div", {}, el("label", {}, labelText), el("div", { class: "row" }, input, hint)),
+           input, hint, paint };
+}
+
 function viewExperience(panel) {
   panel.append(numbered(state.experience || [], v => state.experience = v, (job) => {
     const set = (k) => (v) => job[k] = v;
 
-    const endInput = el("input", { type: "text" });
-    endInput.placeholder = "e.g. Dec 2024";
-    const isCurrent = () => !!job.current;
-    const paint = () => {
-      endInput.value = isCurrent() ? "Present" : (job.end || "");
-      endInput.disabled = isCurrent();
-    };
-    endInput.addEventListener("input", () => { job.end = endInput.value; markDirty(); });
-
     const tick = el("input", { type: "checkbox" });
-    tick.checked = isCurrent();
+    tick.checked = !!job.current;
+
+    const start = dateField("Start date", job.start, v => job.start = v);
+    const end = dateField("End date", job.end, v => job.end = v, !!job.current);
+
     tick.addEventListener("change", () => {
       job.current = tick.checked;
-      if (tick.checked) job.end = "Present";
-      else if ((job.end || "").toLowerCase() === "present") job.end = "";
-      paint();
+      end.input.disabled = tick.checked;
+      if (tick.checked) { job.end = ""; end.input.value = ""; end.paint(); }
       markDirty();
     });
-    paint();
 
     return el("div", {},
       el("div", { class: "grid2" },
@@ -315,8 +325,8 @@ function viewExperience(panel) {
         field("Team", job.team, set("team")),
         field("Location", job.location, set("location"))),
       el("div", { class: "grid2" },
-        field("Start date", job.start, set("start")),
-        el("div", {}, el("label", {}, "End date"), endInput,
+        start.wrapper,
+        el("div", {}, end.wrapper,
           el("label", { class: "check" }, tick, " Currently working here"))),
       field("Note", job.note, set("note")),
       listField("Bullets", job.bullets, v => job.bullets = v),
@@ -542,7 +552,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         path = urlparse(self.path).path
         if path in ("/", "/index.html"):
-            html = PAGE.replace("__TOKEN__", TOKEN)
+            html = PAGE.replace("__TOKEN__", TOKEN).replace("__STARTED__", STARTED)
             body = html.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -552,6 +562,11 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/profile":
             self.send_json(json.loads(PROFILE_PATH.read_text(encoding="utf-8")))
+            return
+        if path == "/site":
+            self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+            self.send_header("Location", "/site/")
+            self.end_headers()
             return
         if path.startswith("/site/"):
             target = (ROOT / path[len("/site/"):]).resolve()
@@ -638,9 +653,17 @@ def main() -> None:
     if not PROFILE_PATH.exists():
         raise SystemExit(f"missing {PROFILE_PATH}")
 
-    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    try:
+        server = ThreadingHTTPServer((HOST, PORT), Handler)
+    except OSError:
+        print(f"Port {PORT} is already in use — another admin panel is probably running.")
+        print("Close that window (Ctrl+C) and start this one again.")
+        print("If you are not sure, open http://127.0.0.1:8787/ and check the 'started' time in the header.")
+        input("\nPress Enter to exit...")
+        return
+
     url = f"http://{HOST}:{PORT}/"
-    print(f"Portfolio admin -> {url}")
+    print(f"Portfolio admin -> {url}   (started {STARTED})")
     print("Ctrl+C to stop\n")
     threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:

@@ -127,9 +127,19 @@ def region_about(p) -> str:
     return "\n".join(out)
 
 
+def fmt_date(value: str) -> str:
+    """Render an ISO date (2025-01-31) as dd/mm/yyyy; pass through anything else."""
+    match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", (value or "").strip())
+    if match:
+        year, month, day = match.groups()
+        return f"{day}/{month}/{year}"
+    return (value or "").strip()
+
+
 def job_period(job: dict) -> str:
-    end = "Present" if job.get("current") else (job.get("end") or "").strip()
-    return f'{job["start"]} — {end}' if end else job["start"]
+    end = "Present" if job.get("current") else fmt_date(job.get("end", ""))
+    start = fmt_date(job.get("start", ""))
+    return f"{start} — {end}" if end else start
 
 
 def region_experience(p) -> str:
