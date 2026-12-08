@@ -33,17 +33,18 @@ serves the latest file.
 
 ## What it updates, and what it leaves alone
 
-| Section | Source | Auto-updated |
+| Section | Source | Auto-updated from resume |
 |---|---|---|
-| Name, role, availability, links | `identity` | edited by hand |
+| Name, role, availability, email, phone, links | `identity` | no — edit once, used everywhere |
 | Hero summary | `summary` | **yes** — from the resume's *Professional Summary* |
-| About paragraphs | `about` | no — editorial voice |
-| Focus bullets (README) | `focus` | no |
+| About paragraphs | `about` | no — rendered from JSON, written by hand |
+| Focus bullets (README) | `focus` | no — written by hand |
 | Experience | `experience` | **yes** — title, company, team, location, dates, bullets |
 | Education | `education` | **yes** — degree, school, graduation date |
 | Certifications | `certifications` | **yes** — name, issuer, year |
 | Skills groups | `skills` | no — grouped with icons and notes by hand |
-| Selected projects | `projects` | no — curated, with cover art |
+| Selected projects (README) | `projects` | no — curated |
+| Contact block, footer, hero icons | `identity` | no — generated, never hand-edited |
 
 The parser reads `PROFESSIONAL SUMMARY`, `PROFESSIONAL EXPERIENCE`, `EDUCATION`
 and `CERTIFICATIONS` headings. If it can't find one, it stops with an error and

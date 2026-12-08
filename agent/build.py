@@ -201,16 +201,91 @@ def region_skill_band(p) -> str:
     )
 
 
+ICON_GITHUB = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico-fill"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.9-1.29 2.74-1.02 2.74-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>'
+ICON_LINKEDIN = '<svg viewBox="0 0 24 24" aria-hidden="true" class="ico-fill"><path d="M6.94 8.5H3.6V21h3.34V8.5ZM5.27 3a1.94 1.94 0 1 0 0 3.88 1.94 1.94 0 0 0 0-3.88ZM20.4 21h-3.33v-6.53c0-1.64-.59-2.76-2.05-2.76-1.12 0-1.79.75-2.08 1.48-.11.26-.14.62-.14.99V21H9.47s.04-11.34 0-12.5h3.33v1.77c.44-.68 1.23-1.65 3-1.65 2.19 0 3.83 1.43 3.83 4.5V21Z"/></svg>'
+ICON_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>'
+
+
+def handle_from(url: str) -> str:
+    return url.rstrip("/").split("/")[-1]
+
+
+def region_hero_links(p) -> str:
+    ident = p["identity"]
+    return (
+        f'            <a class="icon-btn" href="{attr(ident["github"])}" target="_blank" rel="noopener" aria-label="GitHub profile">\n'
+        f'              {ICON_GITHUB}\n'
+        f'            </a>\n'
+        f'            <a class="icon-btn" href="{attr(ident["linkedin"])}" target="_blank" rel="noopener" aria-label="LinkedIn profile">\n'
+        f'              {ICON_LINKEDIN}\n'
+        f'            </a>\n'
+        f'            <a class="icon-btn" href="mailto:{attr(ident["email"])}" aria-label="Email">\n'
+        f'              {ICON_MAIL}\n'
+        f'            </a>'
+    )
+
+
+def region_contact_actions(p) -> str:
+    email = attr(p["identity"]["email"])
+    return (
+        f'            <a class="btn btn-primary" href="mailto:{email}">\n'
+        f'              {ICON_MAIL}\n'
+        f'              {esc(p["identity"]["email"])}\n'
+        f'            </a>\n'
+        f'            <button class="btn btn-outline copy-btn" type="button" data-copy="{email}">\n'
+        f'              <svg class="ico-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H5.5A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/></svg>\n'
+        f'              <svg class="ico-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>\n'
+        f'              <span class="copy-label">Copy address</span>\n'
+        f'            </button>'
+    )
+
+
+def region_contact_list(p) -> str:
+    ident = p["identity"]
+    return (
+        f'          <li>\n'
+        f'            <span class="contact-label">Phone</span>\n'
+        f'            <a href="tel:{attr(ident["phone_href"])}">{esc(ident["phone"])}</a>\n'
+        f'          </li>\n'
+        f'          <li>\n'
+        f'            <span class="contact-label">LinkedIn</span>\n'
+        f'            <a href="{attr(ident["linkedin"])}" target="_blank" rel="noopener">in/{esc(handle_from(ident["linkedin"]))}</a>\n'
+        f'          </li>\n'
+        f'          <li>\n'
+        f'            <span class="contact-label">GitHub</span>\n'
+        f'            <a href="{attr(ident["github"])}" target="_blank" rel="noopener">{esc(handle_from(ident["github"]))}</a>\n'
+        f'          </li>\n'
+        f'          <li>\n'
+        f'            <span class="contact-label">Location</span>\n'
+        f'            <span>{esc(ident["location"])} · GMT+6</span>\n'
+        f'          </li>'
+    )
+
+
+def region_footer_links(p) -> str:
+    ident = p["identity"]
+    return (
+        f'      <li><a href="{attr(ident["github"])}" target="_blank" rel="noopener">GitHub</a></li>\n'
+        f'      <li><a href="{attr(ident["linkedin"])}" target="_blank" rel="noopener">LinkedIn</a></li>\n'
+        f'      <li><a href="mailto:{attr(ident["email"])}">Email</a></li>\n'
+        f'      <li><a href="{attr(CONFIG["site"]["cv"])}" download>CV</a></li>'
+    )
+
+
 SITE_REGIONS = {
     "HERO_PILL": region_hero_pill,
     "HERO_ROLE": region_hero_role,
     "HERO_LEDE": region_hero_lede,
+    "HERO_LINKS": region_hero_links,
     "ABOUT": region_about,
     "EXPERIENCE": region_experience,
     "EDUCATION": region_education,
     "CERTS": region_certs,
     "SKILLS": region_skills,
     "SKILL_BAND": region_skill_band,
+    "CONTACT_ACTIONS": region_contact_actions,
+    "CONTACT_LIST": region_contact_list,
+    "FOOTER_LINKS": region_footer_links,
 }
 
 
