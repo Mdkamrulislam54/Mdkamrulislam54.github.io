@@ -35,6 +35,17 @@ Two buttons do the work:
 - **Save changes** → writes `agent/profile.json`, rebuilds `index.html` + README
 - **Publish to GitHub** → saves, copies into both deploy repos, commits and pushes
 
+**Rebuild** is different: it regenerates from the files **on disk**, without saving
+the form. Use it after editing `index.html`, the CSS, the README template or the
+JSON in a text editor — or after a `git pull`.
+
+| Situation | Button |
+|---|---|
+| You edited fields in the panel | **Save changes** (or Publish) |
+| You changed CSS, a project card, the README template or the JSON by hand | **Rebuild**, then **Publish** |
+| You want it live | **Publish to GitHub** — it saves, rebuilds and pushes in one go |
+| Just checking your work | **Preview site** |
+
 **Preview site** opens the built page. **Resume upload** only touches summary,
 experience, education and certifications — your About, skills copy and project
 cards stay exactly as written.
@@ -125,7 +136,7 @@ Action to push there too).
 | `missing markers for AUTO:…` | A `<!-- AUTO:X -->` / `<!-- /AUTO:X -->` pair was deleted from `index.html`. Restore the pair around the section you want generated. |
 | Content looks like the old CV | Run `python agent\build.py` — the JSON changed but the page wasn't rebuilt. |
 | Nothing appears on the live site | GitHub Pages caches for ~1 minute; hard-refresh. |
-| **Preview site** shows 404 or the page looks old | You are on an old panel instance. Check the `started dd/mm/yyyy hh:mm` pill in the header — if it is not from just now, close that window (Ctrl+C) and run `admin.cmd` again. The panel refuses to start when port 8787 is taken and tells you so. |
+| **Preview site** shows 404 or the page looks old | You are on an old panel instance. Check the `started dd/mm/yyyy hh:mm` pill in the header. `admin.cmd` closes any previous panel on port 8787 automatically; if you start `python agent\admin.py` directly, it will refuse and tell you the port is busy. |
 
 ## What this deliberately does not do
 

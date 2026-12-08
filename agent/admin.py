@@ -162,9 +162,9 @@ PAGE = r"""<!doctype html>
   <span class="spacer"></span>
   <span class="pill" title="when this panel was started">started __STARTED__</span>
   <span class="pill" id="status">ready</span>
-  <a class="btn ghost" href="/site/" target="_blank">Preview site</a>
-  <button class="btn" id="rebuild">Rebuild</button>
-  <button class="btn primary" id="publish">Publish to GitHub</button>
+  <a class="btn ghost" href="/site/" target="_blank" title="Open the built page">Preview site</a>
+  <button class="btn" id="rebuild" title="Regenerate index.html + README from the files on disk (no save)">Rebuild</button>
+  <button class="btn primary" id="publish" title="Save, rebuild, commit and push to both repos">Publish to GitHub</button>
 </header>
 
 <main>
@@ -173,7 +173,7 @@ PAGE = r"""<!doctype html>
 </main>
 
 <div class="bar">
-  <button class="btn primary" id="save">Save changes</button>
+  <button class="btn primary" id="save" title="Write profile.json and rebuild the site + README">Save changes</button>
   <span class="status" id="dirty">no unsaved changes</span>
   <span class="spacer"></span>
   <span class="status" id="where"></span>
@@ -478,10 +478,16 @@ document.getElementById("save").addEventListener("click", async () => {
 });
 
 document.getElementById("rebuild").addEventListener("click", async () => {
-  setStatus("building…");
-  const res = await api("/api/save", { profile: state });
-  setStatus(res.ok ? "rebuilt" : "build failed", res.ok ? "ok" : "err");
-  toast(res.ok ? "Site rebuilt" : (res.output || "build failed"), res.ok ? "ok" : "err");
+  if (dirty && !confirm("Rebuild discards your unsaved edits and reloads profile.json from disk. Continue?")) return;
+  setStatus("rebuilding…");
+  const res = await api("/api/rebuild", {});
+  setStatus(res.ok ? "rebuilt from disk" : "build failed", res.ok ? "ok" : "err");
+  if (res.ok) {
+    await load();
+    toast("Rebuilt from the files on disk", "ok");
+  } else {
+    toast(res.output || "build failed", "err");
+  }
 });
 
 document.getElementById("publish").addEventListener("click", async () => {
@@ -598,6 +604,11 @@ class Handler(BaseHTTPRequestHandler):
             PROFILE_PATH.write_text(
                 json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
             )
+            ok, output = build()
+            self.send_json({"ok": ok, "output": output})
+            return
+
+        if path == "/api/rebuild":
             ok, output = build()
             self.send_json({"ok": ok, "output": output})
             return
