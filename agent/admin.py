@@ -171,6 +171,7 @@ PAGE = r"""<!doctype html>
   pre.err{color:#fca5a5;border-color:rgba(248,113,113,.35)}
   .drop{border:1px dashed var(--line2);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
   .drop.drag{border-color:var(--accent);color:var(--accent)}
+  .sub{margin:26px 0 6px;font-size:14px;font-weight:600;color:var(--ink)}
   .toast{position:fixed;right:20px;bottom:70px;padding:10px 14px;border-radius:9px;background:var(--panel2);
     border:1px solid var(--line2);font-size:13px;display:none;max-width:420px}
   .toast.show{display:block}
@@ -430,46 +431,68 @@ function viewProjects(panel) {
   }, "Project"));
 }
 
-function viewResume(panel) {
+function dropZone(mode, hint, onDone) {
   const input = el("input", { type: "file", accept: ".pdf,.docx", style: "display:none" });
-  const drop = el("div", { class: "drop", onclick: () => input.click() },
-    "Drop a PDF or DOCX here, or click to choose a file.");
+  const drop = el("div", { class: "drop", onclick: () => input.click() }, hint);
+
+  async function send(file) {
+    setStatus(mode === "parse" ? "parsing…" : "uploading…");
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let binary = "";
+    bytes.forEach(b => binary += String.fromCharCode(b));
+    const res = await api("/api/resume", { filename: file.name, data: btoa(binary), mode });
+    setStatus("ready");
+    onDone(res);
+  }
+
   drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("drag"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
   drop.addEventListener("drop", e => {
     e.preventDefault(); drop.classList.remove("drag");
-    if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]);
+    if (e.dataTransfer.files[0]) send(e.dataTransfer.files[0]);
   });
-  input.addEventListener("change", () => input.files[0] && upload(input.files[0]));
+  input.addEventListener("change", () => input.files[0] && send(input.files[0]));
+  return { drop, input };
+}
 
-  const output = el("div", {});
-  async function upload(file) {
-    setStatus("parsing " + file.name);
-    const buffer = await file.arrayBuffer();
-    const bytes = new Uint8Array(buffer);
-    let binary = "";
-    bytes.forEach(b => binary += String.fromCharCode(b));
-    const res = await api("/api/resume", { filename: file.name, data: btoa(binary) });
-    setStatus("ready");
-    output.replaceChildren();
+function viewResume(panel) {
+  panel.append(
+    el("h3", { class: "sub" }, "Update content from a resume"),
+    el("p", { class: "muted" }, "Reads the CV and shows a diff. Only summary, experience, education and certifications change; About, skills and projects stay as written.")
+  );
+
+  const parseOut = el("div", {});
+  const parse = dropZone("parse", "Drop a PDF or DOCX here to update the content", (res) => {
+    parseOut.replaceChildren();
     if (!res.ok) {
-      output.append(el("pre", { class: "err" }, res.output || "could not parse this file"));
+      parseOut.append(el("pre", { class: "err" }, res.output || "could not parse this file"));
       return;
     }
-    output.append(el("pre", {}, res.diff || "no changes"));
+    parseOut.append(el("pre", {}, res.diff || "no changes detected"));
     const apply = el("button", { class: "btn primary", onclick: async () => {
       apply.disabled = true;
       const done = await api("/api/apply-resume", {});
       setStatus(done.ok ? "resume applied" : "apply failed");
-      output.append(el("pre", done.ok ? "" : "err", done.output));
+      parseOut.append(el("pre", done.ok ? "" : "err", done.output));
       if (done.ok) { await load(); toast("Resume applied and site rebuilt", "ok"); }
       apply.disabled = false;
     } }, "Apply and rebuild");
-    output.append(apply);
-  }
+    parseOut.append(apply);
+  });
+  panel.append(parse.drop, parse.input, parseOut);
 
-  panel.append(drop, input, el("p", { class: "muted" },
-    "Only summary, experience, education and certifications are taken from the file. Everything else is left as you wrote it."), output);
+  panel.append(
+    el("h3", { class: "sub" }, "Replace the downloadable PDF only"),
+    el("p", { class: "muted" }, "For a new CV design with the same wording, or when the parser can't read the layout. Swaps the file behind “Download CV” and rebuilds — no content changes.")
+  );
+
+  const fileOut = el("div", {});
+  const fileOnly = dropZone("file", "Drop the new PDF here to replace the download file", (res) => {
+    fileOut.replaceChildren(el("pre", res.ok ? "" : "err", res.output || (res.ok ? "done" : "failed")));
+    if (res.ok) { toast("CV file replaced", "ok"); load(); }
+  });
+  panel.append(fileOnly.drop, fileOnly.input, fileOut,
+    el("p", { class: "muted" }, "Then press Publish to GitHub to make it live."));
 }
 
 function markDirty() {
@@ -670,6 +693,18 @@ class Handler(BaseHTTPRequestHandler):
             with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as handle:
                 handle.write(base64.b64decode(data))
                 temp_path = Path(handle.name)
+
+            if payload.get("mode") == "file":
+                target = ROOT / CONFIG["site"]["cv"]
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(temp_path.read_bytes())
+                ok, output = build()
+                size = target.stat().st_size // 1024
+                self.send_json({
+                    "ok": ok,
+                    "output": (output + f"\nCV replaced ({size} KB) — press Publish to make it live").strip(),
+                })
+                return
             ok, message, result = parse_resume(temp_path)
             if not ok:
                 self.send_json({"ok": False, "output": message})

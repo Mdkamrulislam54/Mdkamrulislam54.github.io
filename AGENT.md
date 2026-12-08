@@ -28,7 +28,7 @@ Opens **http://127.0.0.1:8787** — a local form for everything in `profile.json
 | Experience | add / remove roles, dd/mm/yyyy date fields, a "currently working here" tick that locks the end date, bullets and tags |
 | Education, Certifications | degrees and certificates |
 | Skills, Focus, Projects | site skill groups and the README lists |
-| Resume upload | drop a PDF or DOCX, review the diff, apply |
+| Resume upload | two modes: parse a CV and review the diff, or just replace the downloadable PDF without touching content |
 
 Two buttons do the work:
 
