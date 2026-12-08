@@ -128,6 +128,10 @@ PAGE = r"""<!doctype html>
     border:1px solid var(--line2);background:var(--panel);outline:none}
   input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(52,211,153,.12)}
   textarea{min-height:90px;resize:vertical;line-height:1.6}
+  input:disabled{opacity:.55;cursor:not-allowed}
+  .check{display:flex;align-items:center;gap:8px;margin:9px 0 0;font:500 12.5px "Segoe UI",system-ui,sans-serif;
+    letter-spacing:0;text-transform:none;color:var(--ink2);cursor:pointer}
+  .check input{width:auto;accent-color:var(--accent);cursor:pointer}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
   .card{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:14px 0;background:var(--panel)}
   .card-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -282,6 +286,27 @@ function viewAbout(panel) {
 function viewExperience(panel) {
   panel.append(numbered(state.experience || [], v => state.experience = v, (job) => {
     const set = (k) => (v) => job[k] = v;
+
+    const endInput = el("input", { type: "text" });
+    endInput.placeholder = "e.g. Dec 2024";
+    const isCurrent = () => !!job.current;
+    const paint = () => {
+      endInput.value = isCurrent() ? "Present" : (job.end || "");
+      endInput.disabled = isCurrent();
+    };
+    endInput.addEventListener("input", () => { job.end = endInput.value; markDirty(); });
+
+    const tick = el("input", { type: "checkbox" });
+    tick.checked = isCurrent();
+    tick.addEventListener("change", () => {
+      job.current = tick.checked;
+      if (tick.checked) job.end = "Present";
+      else if ((job.end || "").toLowerCase() === "present") job.end = "";
+      paint();
+      markDirty();
+    });
+    paint();
+
     return el("div", {},
       el("div", { class: "grid2" },
         field("Title", job.title, set("title")),
@@ -290,8 +315,9 @@ function viewExperience(panel) {
         field("Team", job.team, set("team")),
         field("Location", job.location, set("location"))),
       el("div", { class: "grid2" },
-        field("Start", job.start, set("start")),
-        field("End", job.end, set("end"))),
+        field("Start date", job.start, set("start")),
+        el("div", {}, el("label", {}, "End date"), endInput,
+          el("label", { class: "check" }, tick, " Currently working here"))),
       field("Note", job.note, set("note")),
       listField("Bullets", job.bullets, v => job.bullets = v),
       field("Tags (comma separated)", (job.tags || []).join(", "),

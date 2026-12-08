@@ -106,6 +106,7 @@ def parse_experience(raw: str) -> list[dict]:
             company, team = left.strip(" ,"), ""
 
         parts = re.split(r"\s*[–-]\s*", dates)
+        end = parts[1].strip() if len(parts) > 1 else "Present"
         jobs.append(
             {
                 "title": title,
@@ -113,7 +114,8 @@ def parse_experience(raw: str) -> list[dict]:
                 "team": team.strip(" ,"),
                 "location": location.strip(" ,"),
                 "start": parts[0].strip(),
-                "end": parts[1].strip() if len(parts) > 1 else "Present",
+                "end": end,
+                "current": end.lower().startswith("present"),
                 "note": "",
                 "bullets": [chunk.rstrip(".") + "." for chunk in chunks[1:]],
                 "tags": [],
@@ -203,6 +205,7 @@ def merge(current: dict, proposal: dict) -> dict:
                         job["location"] = job["location"] or match.get("location", "")
                         job["note"] = job["note"] or match.get("note", "")
                         job["tags"] = match.get("tags", [])
+                        job["current"] = job.get("current", match.get("current", False))
             updated[key] = proposal[key]
     return updated
 

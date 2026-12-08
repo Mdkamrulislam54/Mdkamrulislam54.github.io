@@ -127,6 +127,11 @@ def region_about(p) -> str:
     return "\n".join(out)
 
 
+def job_period(job: dict) -> str:
+    end = "Present" if job.get("current") else (job.get("end") or "").strip()
+    return f'{job["start"]} — {end}' if end else job["start"]
+
+
 def region_experience(p) -> str:
     blocks = []
     for job in p["experience"]:
@@ -135,7 +140,7 @@ def region_experience(p) -> str:
         tags = "".join(f"<li>{esc(t)}</li>" for t in job.get("tags", []))
         blocks.append(
             f'          <article class="timeline-item" data-reveal>\n'
-            f'            <p class="timeline-date">{esc(job["start"])} — {esc(job["end"])}</p>\n'
+            f'            <p class="timeline-date">{esc(job_period(job))}</p>\n'
             f'            <h3>{esc(job["title"])}</h3>\n'
             f'            <p class="timeline-org">{esc(org)}</p>\n'
             + (f'            <p class="timeline-note">\n'
@@ -363,7 +368,7 @@ def build_projects() -> str:
 def build_experience() -> str:
     blocks = []
     for job in PROFILE["experience"]:
-        head = f"**{job['title']}** · {job['company']} — {job['team']}\n*{job['location']} · {job['start']} – {job['end']}*"
+        head = f"**{job['title']}** · {job['company']} — {job['team']}\n*{job['location']} · {job_period(job)}*"
         bullets = "\n".join(f"- {b}" for b in job["bullets"])
         blocks.append(f"{head}\n\n{bullets}")
     return "\n\n".join(blocks)

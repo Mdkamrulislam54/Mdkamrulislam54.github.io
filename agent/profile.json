@@ -44,6 +44,7 @@
       "location": "Tejgaon, Dhaka",
       "start": "Jan 2025",
       "end": "Present",
+      "current": true,
       "note": "Akij Resource is a subsidiary of Akij Group, delivering solutions across building materials, food commodities, packaging and IT communication.",
       "bullets": [
         "Design and maintain 10+ Power BI dashboards with advanced DAX measures tracking market share, pricing and sales KPIs across product categories — the reporting behind weekly leadership business reviews.",
