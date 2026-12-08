@@ -34,9 +34,28 @@ PROFILE_PATH = AGENT / "profile.json"
 CONFIG = json.loads((AGENT / "config.json").read_text(encoding="utf-8"))
 
 HOST, PORT = "127.0.0.1", 8787
-TOKEN = secrets.token_urlsafe(18)
 STARTED = datetime.now().strftime("%d/%m/%Y %H:%M")
 PENDING: dict = {}
+
+
+def load_token() -> str:
+    """Reuse the token across restarts so an open tab keeps working."""
+    token_file = AGENT / ".admin-token"
+    try:
+        existing = token_file.read_text(encoding="utf-8").strip()
+        if len(existing) >= 20:
+            return existing
+    except OSError:
+        pass
+    token = secrets.token_urlsafe(18)
+    try:
+        token_file.write_text(token, encoding="utf-8")
+    except OSError:
+        pass
+    return token
+
+
+TOKEN = load_token()
 
 
 # ------------------------------------------------------------------ helpers --
@@ -134,6 +153,9 @@ PAGE = r"""<!doctype html>
   .check{display:flex;align-items:center;gap:8px;margin:9px 0 0;font:500 12.5px "Segoe UI",system-ui,sans-serif;
     letter-spacing:0;text-transform:none;color:var(--ink2);cursor:pointer}
   .check input{width:auto;accent-color:var(--accent);cursor:pointer}
+  .date3{display:flex;gap:6px}
+  .date3 input{width:58px;text-align:center;padding:8px 4px}
+  .date3 input.y{width:78px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
   .card{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:14px 0;background:var(--panel)}
   .card-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -287,17 +309,31 @@ function viewAbout(panel) {
 }
 
 function dateField(labelText, value, onChange, disabled = false) {
-  const input = el("input", { type: "date" });
-  input.value = value || "";
-  input.disabled = disabled;
-  const hint = el("span", { class: "muted", style: "margin-left:8px" });
+  const [year, month, day] = (value || "").split("-");
+  const dd = el("input", { type: "text", inputmode: "numeric", maxlength: "2", placeholder: "dd" });
+  const mm = el("input", { type: "text", inputmode: "numeric", maxlength: "2", placeholder: "mm" });
+  const yyyy = el("input", { type: "text", inputmode: "numeric", maxlength: "4", placeholder: "yyyy", class: "y" });
+  dd.value = day || ""; mm.value = month || ""; yyyy.value = year || "";
+
+  const controls = [dd, mm, yyyy];
+  controls.forEach(input => { input.disabled = disabled; });
+
+  const hint = el("span", { class: "muted", style: "margin-left:8px" }, "");
+  const pad = v => String(v || "").padStart(2, "0");
   const paint = () => {
-    hint.textContent = input.value ? input.value.split("-").reverse().join("/") : "dd/mm/yyyy";
+    const full = dd.value && mm.value && yyyy.value.length === 4;
+    hint.textContent = full ? `${pad(dd.value)}/${pad(mm.value)}/${yyyy.value}` : "dd/mm/yyyy";
+    if (full) onChange(`${yyyy.value}-${pad(mm.value)}-${pad(dd.value)}`);
+    else if (!dd.value && !mm.value && !yyyy.value) onChange("");
   };
-  input.addEventListener("change", () => { paint(); onChange(input.value); markDirty(); });
+  controls.forEach(input => input.addEventListener("input", () => { paint(); markDirty(); }));
   paint();
-  return { wrapper: el("div", {}, el("label", {}, labelText), el("div", { class: "row" }, input, hint)),
-           input, hint, paint };
+
+  return {
+    wrapper: el("div", {}, el("label", {}, labelText),
+      el("div", { class: "row" }, el("div", { class: "date3" }, dd, mm, yyyy), hint)),
+    controls, paint
+  };
 }
 
 function viewExperience(panel) {
@@ -312,8 +348,12 @@ function viewExperience(panel) {
 
     tick.addEventListener("change", () => {
       job.current = tick.checked;
-      end.input.disabled = tick.checked;
-      if (tick.checked) { job.end = ""; end.input.value = ""; end.paint(); }
+      end.controls.forEach(input => { input.disabled = tick.checked; });
+      if (tick.checked) {
+        job.end = "";
+        end.controls.forEach(input => { input.value = ""; });
+        end.paint();
+      }
       markDirty();
     });
 
@@ -457,6 +497,11 @@ async function api(path, body) {
     headers: { "Content-Type": "application/json", "X-Admin-Token": TOKEN },
     body: JSON.stringify(body || {})
   });
+  if (res.status === 403) {
+    setStatus("session expired", "err");
+    toast("The panel was restarted. Reload this page (F5) and try again.", "err");
+    return { ok: false, output: "session expired — reload the page" };
+  }
   return res.json();
 }
 

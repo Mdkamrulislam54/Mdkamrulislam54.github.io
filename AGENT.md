@@ -25,7 +25,7 @@ Opens **http://127.0.0.1:8787** — a local form for everything in `profile.json
 |---|---|
 | Identity | name, title, availability, email, phone, GitHub / LinkedIn / portfolio links |
 | Summary, About | hero paragraph and the about paragraphs |
-| Experience | add / remove roles, date pickers (dd/mm/yyyy), a "currently working here" tick that locks the end date, bullets and tags |
+| Experience | add / remove roles, dd/mm/yyyy date fields, a "currently working here" tick that locks the end date, bullets and tags |
 | Education, Certifications | degrees and certificates |
 | Skills, Focus, Projects | site skill groups and the README lists |
 | Resume upload | drop a PDF or DOCX, review the diff, apply |

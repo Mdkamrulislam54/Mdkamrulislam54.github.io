@@ -129,11 +129,14 @@ def region_about(p) -> str:
 
 def fmt_date(value: str) -> str:
     """Render an ISO date (2025-01-31) as dd/mm/yyyy; pass through anything else."""
-    match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", (value or "").strip())
+    text = str(value or "").strip()
+    if "T" in text:                      # 2025-01-31T00:00:00
+        text = text.split("T", 1)[0]
+    match = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", text)
     if match:
         year, month, day = match.groups()
-        return f"{day}/{month}/{year}"
-    return (value or "").strip()
+        return f"{int(day):02d}/{int(month):02d}/{year}"
+    return text
 
 
 def job_period(job: dict) -> str:
