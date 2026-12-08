@@ -1,0 +1,13 @@
+{
+  "site": {
+    "index": "index.html",
+    "cv": "assets/cv/Md-Kamrul-Islam-CV.pdf"
+  },
+  "readme": {
+    "path": "F:/AKIJ/repo-profile/README.md"
+  },
+  "deploy": {
+    "site_repo": "F:/AKIJ/repo-portfolio",
+    "readme_repo": "F:/AKIJ/repo-profile"
+  }
+}

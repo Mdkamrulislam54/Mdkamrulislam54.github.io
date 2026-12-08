@@ -100,6 +100,17 @@ Colours are CSS custom properties at the top of `assets/css/main.css`
 `--accent-ink` to re-skin the whole site. The toggle respects the visitor's OS
 preference until they choose manually; the choice is stored in `localStorage`.
 
+## Maintenance
+
+Content is generated from `agent/profile.json`. Drop a new resume in `resume/`
+(or run the command below) and the site + profile README rebuild:
+
+```powershell
+python agent\sync.py --resume "resume\Your Resume.pdf" --push
+```
+
+See `AGENT.md` for the full workflow, GitHub Action setup and troubleshooting.
+
 ## Local preview
 
 ```powershell

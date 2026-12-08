@@ -1,0 +1,177 @@
+{
+  "identity": {
+    "name": "Md. Kamrul Islam",
+    "title": "Data Analyst · Business Intelligence",
+    "subtitle": "MSc Statistics · Dhaka, Bangladesh",
+    "availability": "Open to Data Analyst, BI & Data Warehousing roles",
+    "location": "Dhaka, Bangladesh",
+    "email": "kamrulislamsajib65@gmail.com",
+    "phone": "+880 1737 887665",
+    "phone_href": "+8801737887665",
+    "github": "https://github.com/Mdkamrulislam54",
+    "linkedin": "https://www.linkedin.com/in/mdkamrulislam665/",
+    "portfolio": "https://mdkamrulislam54.github.io/"
+  },
+  "summary": "Data Analyst with an MSc in Statistics and hands-on experience turning large datasets into decision-ready dashboards, forecasts and automated reporting. Skilled in SQL, Python, Power BI and data warehousing, with practical experience building Medallion-architecture ETL pipelines and predictive churn and lifetime-value models. Track record of governed analytics on market share, pricing and competitive positioning, with recurring reporting automated in n8n.",
+  "about": [
+    "I'm a data analyst with a master's degree in Statistics, working in business intelligence. Most of my week goes into Power BI: 10+ dashboards with advanced DAX that track market share, pricing and sales KPIs across product categories, and the SQL and Python pipelines that feed them.",
+    "The layer underneath is where I do the heavier lifting — Medallion-architecture ETL in SQL Server, star-schema and dimensional models, stored procedures, Power Query, and validation and reconciliation across source systems so the numbers downstream hold up.",
+    "On top of that sit the models and the automation: gradient boosting for client churn and lifetime value, K-means segmentation, ARIMA/SARIMA forecasts, and n8n workflows that schedule the refresh and delivery of recurring reports. Governed data in, a defined metric, and an output a manager can act on."
+  ],
+  "focus": [
+    {
+      "label": "Data warehousing & ETL",
+      "text": "Medallion architecture (Bronze → Silver → Gold), star-schema modelling, stored procedures, Power Query, validation and reconciliation across source systems."
+    },
+    {
+      "label": "Business intelligence",
+      "text": "10+ Power BI dashboards with advanced DAX for market share, pricing and sales KPIs, used in weekly leadership reviews."
+    },
+    {
+      "label": "Machine learning",
+      "text": "gradient boosting for client churn and lifetime value, K-means segmentation, ARIMA/SARIMA forecasting."
+    },
+    {
+      "label": "Automation",
+      "text": "n8n workflows that schedule data refresh and report delivery, removing manual handoffs."
+    }
+  ],
+  "experience": [
+    {
+      "title": "Assistant Officer, Data Analyst",
+      "company": "Akij Resource Ltd.",
+      "team": "Business Intelligence",
+      "location": "Tejgaon, Dhaka",
+      "start": "Jan 2025",
+      "end": "Present",
+      "note": "Akij Resource is a subsidiary of Akij Group, delivering solutions across building materials, food commodities, packaging and IT communication.",
+      "bullets": [
+        "Design and maintain 10+ Power BI dashboards with advanced DAX measures tracking market share, pricing and sales KPIs across product categories — the reporting behind weekly leadership business reviews.",
+        "Build and optimise data pipelines in Python, Power Query and SQL for large-scale market and import datasets, cutting manual data-preparation time by an estimated 30%.",
+        "Automate recurring data and reporting workflows with n8n, reducing manual reporting effort by roughly 40% and improving on-time delivery across teams.",
+        "Run competitive and market analysis — competitor pricing, positioning and import trends — to inform pricing and demand decisions.",
+        "Develop demand and sales forecasting models with time-series analysis and machine learning to strengthen inventory planning and business strategy.",
+        "Implement data validation, reconciliation and quality checks across source systems, keeping downstream analytics reliable."
+      ],
+      "tags": ["SQL", "Power BI", "DAX", "Python", "n8n"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "MSc, Statistics",
+      "school": "Begum Rokeya University, Rangpur",
+      "year": "Graduated June 2021"
+    },
+    {
+      "degree": "BSc, Statistics",
+      "school": "Begum Rokeya University, Rangpur",
+      "year": "Graduated April 2020"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Data Analytics & Power BI Career Path",
+      "issuer": "Interactive Cares",
+      "year": "2025"
+    },
+    {
+      "name": "Mastering SQL with BigQuery & Metabase",
+      "issuer": "Interactive Cares",
+      "year": "2025"
+    },
+    {
+      "name": "Analyzing & Visualizing Data with Microsoft Power BI",
+      "issuer": "365 Data Science",
+      "year": ""
+    }
+  ],
+  "skills": [
+    {
+      "group": "Programming & analysis",
+      "icon": "code",
+      "note": "Wrangling, exploring and modelling the data before it becomes a report.",
+      "items": ["Python", "pandas", "NumPy", "scikit-learn", "SQL", "EDA", "Statistical analysis"]
+    },
+    {
+      "group": "Business intelligence",
+      "icon": "chart",
+      "note": "Dashboards and KPI reporting with a metric definition behind every number.",
+      "items": ["Power BI", "DAX", "Data modelling", "KPI reporting", "Metabase", "Excel", "Dashboard development"]
+    },
+    {
+      "group": "Data engineering & ETL",
+      "icon": "layers",
+      "note": "Layered pipelines: raw data in, governed data out.",
+      "items": ["Data warehousing", "Medallion architecture", "Star schema", "Dimensional modelling", "Stored procedures", "Power Query", "Data validation", "SQL pipelines"]
+    },
+    {
+      "group": "Databases & cloud",
+      "icon": "database",
+      "note": "Storage and query performance, from a local instance to the warehouse.",
+      "items": ["SQL Server (SSMS)", "MySQL", "PostgreSQL", "BigQuery", "Git & GitHub"]
+    },
+    {
+      "group": "Business & customer analytics",
+      "icon": "pie",
+      "note": "The questions the business actually asks about customers and competitors.",
+      "items": ["Market analysis", "Competitive intelligence", "Cohort analysis", "RFM segmentation", "Churn analysis", "CLV / LTV forecasting", "Stakeholder reporting"]
+    },
+    {
+      "group": "Statistics & machine learning",
+      "icon": "sigma",
+      "note": "The statistics degree, applied — inference first, then prediction.",
+      "items": ["Hypothesis testing", "A/B testing", "Regression", "Classification", "Gradient boosting", "Random forest", "K-Means", "Time series"]
+    }
+  ],
+  "skill_band": "n8n workflow automation, scheduled data refresh, Jupyter notebooks, drawSQL, and requirement gathering with marketing and sales teams.",
+  "projects": [
+    {
+      "name": "Client Lifetime Value Forecasting",
+      "url": "https://github.com/Mdkamrulislam54/The-Client-Lifetime-Value-LTV-forecasting-model",
+      "description": "gradient-boosting regressor that forecasts each client's future commission and tiers 1,600+ clients Platinum → Bronze by predicted value.",
+      "stack": ["Python", "scikit-learn"]
+    },
+    {
+      "name": "Client Churn & Dormancy Prediction",
+      "url": "https://github.com/Mdkamrulislam54/Client-Churn-Dormancy-Prediction",
+      "description": "gradient-boosting classifier that flags clients at risk of dormancy and returns a ranked, risk-banded outreach list.",
+      "stack": ["Python", "scikit-learn"]
+    },
+    {
+      "name": "Enterprise Sales Data Warehouse",
+      "url": "https://github.com/Mdkamrulislam54/sql_data_warehouse_project",
+      "description": "end-to-end Medallion warehouse in T-SQL: CRM and ERP sources → Bronze/Silver/Gold → star-schema sales mart, with ETL and data quality checks.",
+      "stack": ["SQL Server", "T-SQL", "ETL"]
+    },
+    {
+      "name": "ARIMA & SARIMA Forecast Comparison",
+      "url": "https://github.com/Mdkamrulislam54/Mdkamrulislam54-Time-Series-Analysis-using-SARIMA",
+      "description": "full Box–Jenkins workflow on twelve years of monthly passenger data, from stationarity tests to model diagnostics.",
+      "stack": ["Python", "statsmodels"]
+    },
+    {
+      "name": "Customer Cohort Analysis",
+      "url": "https://github.com/Mdkamrulislam54/Customer-Cohort-Analysis-using-MySQL",
+      "description": "retention, churn rate, average spend and lifetime value by first-purchase cohort in MySQL, with Power BI views.",
+      "stack": ["MySQL", "Power BI"]
+    },
+    {
+      "name": "RFM Customer Segmentation",
+      "url": "https://github.com/Mdkamrulislam54/RFM-SEGMENTATION",
+      "description": "recency, frequency and monetary scoring in SQL quintiles, mapping each segment to a retention or win-back action.",
+      "stack": ["MySQL"]
+    },
+    {
+      "name": "AtliQ Hospitality Dashboard",
+      "url": "https://github.com/Mdkamrulislam54/Hospitality-Domain-dashboard",
+      "description": "two Power BI reports on revenue, occupancy, ADR and RevPAR across cities, room classes and booking platforms.",
+      "stack": ["Power BI", "DAX"]
+    },
+    {
+      "name": "Bank Customer Segmentation",
+      "url": "https://github.com/Mdkamrulislam54/Unsupervised-Learning--Bank-Customer-Segmentation-using-KMeans-Clustering",
+      "description": "K-means with PCA on banking behaviour, profiling four segments with a recommended product per group.",
+      "stack": ["Python", "scikit-learn"]
+    }
+  ]
+}

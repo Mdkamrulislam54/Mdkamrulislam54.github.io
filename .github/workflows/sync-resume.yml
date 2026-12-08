@@ -1,0 +1,51 @@
+name: Sync portfolio from resume
+
+on:
+  push:
+    paths:
+      - "resume/**"
+      - "agent/profile.json"
+      - "agent/templates/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parser
+        run: pip install pypdf
+
+      - name: Update profile from the latest resume
+        run: |
+          if ls resume/*.pdf >/dev/null 2>&1; then
+            RESUME=$(ls -t resume/*.pdf | head -n1)
+            echo "using $RESUME"
+            python agent/parse_resume.py "$RESUME" --apply
+            cp "$RESUME" assets/cv/Md-Kamrul-Islam-CV.pdf
+          else
+            echo "no resume in /resume — rebuilding from agent/profile.json"
+          fi
+
+      - name: Build the site
+        run: python agent/build.py --site-only --strict
+
+      - name: Commit changes
+        run: |
+          git config user.name "resume-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "Sync portfolio from resume"
+            git push
+          fi
